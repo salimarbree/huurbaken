@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-clay/20 text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-clay ring-offset-2 ring-offset-cream;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+    font-variation-settings: "SOFT" 20, "WONK" 0;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  input,
+  select,
+  textarea {
+    @apply text-base;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-content px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-clay;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition duration-200;
+  }
+
+  .btn-primary {
+    @apply btn bg-forest text-cream hover:bg-ink hover:shadow-lift;
+  }
+
+  .btn-accent {
+    @apply btn bg-clay text-white hover:bg-[#a75a31] hover:shadow-lift;
+  }
+
+  .btn-ghost {
+    @apply btn border border-line bg-transparent text-ink hover:border-forest hover:bg-white;
+  }
+
+  .card {
+    @apply rounded-3xl border border-line bg-paper p-6 shadow-card;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[0.8rem] font-semibold text-forest;
+  }
+
+  .field-input {
+    @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-ink placeholder:text-sage/80 transition focus:border-pine focus:outline-none focus:ring-2 focus:ring-pine/20;
+  }
+
+  .prose-huurbaken {
+    @apply max-w-none text-[0.98rem] leading-relaxed text-forest/85;
+  }
+
+  .prose-huurbaken h2 {
+    @apply mb-3 mt-9 text-2xl text-ink;
+  }
+
+  .prose-huurbaken h3 {
+    @apply mb-2 mt-6 text-lg text-ink;
+  }
+
+  .prose-huurbaken p {
+    @apply mb-4;
+  }
+
+  .prose-huurbaken ul {
+    @apply mb-4 list-disc space-y-2 pl-5;
+  }
+
+  .prose-huurbaken a {
+    @apply text-clay underline underline-offset-2;
+  }
+}
