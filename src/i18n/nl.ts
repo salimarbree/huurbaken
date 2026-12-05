@@ -62,21 +62,28 @@ export const nl = {
   },
   home: {
     hero: {
-      eyebrow: "Directe aankoop van verhuurde panden",
-      title: "Uw verhuurde woning verkopen,",
-      titleAccent: "zonder iemand op straat te zetten.",
+      eyebrow: "Verhuurde panden, direct gekocht",
+      title: "Uw verhuurde pand verkopen,",
+      titleAccent: "zonder de huurder te verliezen.",
       intro:
-        "Huurbaken koopt verhuurde woningen en gebouwen rechtstreeks van de eigenaar. Wij worden de nieuwe verhuurder, regelen de notaris en betalen binnen vier weken. Zonder makelaar, zonder bezichtigingen.",
+        "Huurbaken koopt verhuurde woningen en gebouwen rechtstreeks van de eigenaar. Wij worden de nieuwe verhuurder, regelen de notaris en betalen binnen vier weken.",
       bullets: [
-        "Wij nemen over mét huurder",
+        "Overname mét huurder",
         "Reactie binnen één werkdag",
-        "Geen kosten voor u als verkoper",
+        "Geen kosten voor u",
       ],
-      imageAlt:
-        "Rij bakstenen herenhuizen aan een gracht in Utrecht in warm avondlicht",
-      badgeLabel: "Prijsindicatie",
-      badgeValue: "binnen 1 werkdag",
-      badgeNote: "Gratis en zonder verplichting",
+      imageAlt: "Rij grachtenpanden in Utrecht in warm avondlicht",
+      quick: {
+        title: "Wat is uw pand waard?",
+        typeLabel: "Type pand",
+        typePlaceholder: "Kies een type",
+        cityLabel: "Plaats",
+        cityPlaceholder: "Bijv. Utrecht",
+        unitsLabel: "Eenheden",
+        unitsPlaceholder: "1",
+        submit: "Vraag een bod aan",
+        note: "Gratis en zonder verplichting",
+      },
     },
     trust: [
       { value: "120+", label: "panden overgenomen" },
@@ -84,6 +91,65 @@ export const nl = {
       { value: "€ 0", label: "kosten voor de verkoper" },
       { value: "1 dag", label: "reactie op uw aanvraag" },
     ],
+    features: [
+      {
+        title: "Overname mét huurder",
+        body: "Wij worden verhuurder en de huurder blijft gewoon wonen.",
+      },
+      {
+        title: "Antwoord binnen 1 werkdag",
+        body: "U spreekt direct met de aankoper van uw dossier.",
+      },
+      {
+        title: "Notaris geregeld",
+        body: "Koopakte, levering en bericht aan de huurder.",
+      },
+      {
+        title: "Geen kosten voor u",
+        body: "Geen courtage en geen kosten voor taxatie.",
+      },
+    ],
+    properties: {
+      eyebrow: "Beschikbare panden",
+      title: "Panden die nu beschikbaar zijn.",
+      intro:
+        "Een selectie uit onze huidige portefeuille. Kies een pand en wij nemen het mee in uw aanvraag.",
+      filterType: "Type",
+      filterCity: "Plaats",
+      all: "Alles",
+      allCities: "Alle plaatsen",
+      results: "panden",
+      empty: "Geen panden gevonden met deze filters.",
+      chosen: "Gekozen pand",
+      choose: "Kies dit pand",
+      selected: "Gekozen",
+      continue: "Doorgaan met dit pand",
+      clear: "Wissen",
+      note: "Beschikbaarheid kan per dag verschillen; vraag het ons na.",
+      rentSuffix: "p/m",
+      units: "eenheden",
+      status: {
+        available: "Beschikbaar",
+        "under-offer": "Onder optie",
+        sold: "Verkocht",
+      },
+    },
+    why: {
+      eyebrow: "Waarom Huurbaken",
+      title: "Verhuurde panden verkopen,",
+      titleAccent: "eenvoudiger.",
+      intro:
+        "Wij kopen het pand zelf, nemen het huurcontract over en regelen de notaris. U tekent één keer en hoeft niemand op te zeggen.",
+      bullets: [
+        "Wij zijn de koper, geen bemiddelaar",
+        "De huurder behoudt woning, huur en rechten",
+        "Levering gemiddeld binnen vier tot zes weken",
+      ],
+      statValue: "120+",
+      statLabel: "panden overgenomen sinds 2017",
+      cta: "Lees ons verhaal",
+      imageAlt: "Licht verhuurd appartement met houten vloer en wit interieur",
+    },
     problem: {
       eyebrow: "Waarom het vastloopt",
       title: "Een verhuurde woning verkoopt niet zoals een leeg huis.",
@@ -262,6 +328,8 @@ export const nl = {
       occupancy: "Huidige situatie",
       monthlyRent: "Huuropbrengst per maand (€)",
       askingPrice: "Gewenste prijs (€)",
+      property: "Pand",
+      propertyNone: "Geen specifiek pand",
       message: "Toelichting",
       consent:
         "Ik geef Huurbaken toestemming om contact met mij op te nemen over deze aanvraag.",
@@ -271,6 +339,8 @@ export const nl = {
     optional: "optioneel",
     privacyNote: "Wij gebruiken uw gegevens alleen om contact op te nemen.",
     privacyLink: "Privacyverklaring",
+    chosenProperty: "Gekozen pand",
+    changeProperty: "Wijzigen",
     help: {
       monthlyRent: "Bruto huur per maand, alle eenheden samen.",
       askingPrice: "Laat leeg als u nog geen prijs in gedachten heeft.",

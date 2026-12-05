@@ -35,7 +35,7 @@ export default async function ThankYouPage({ params, searchParams }: Params) {
             <Check className="h-7 w-7 text-pine" />
           </span>
           <p className="eyebrow mt-6">{thanks.eyebrow}</p>
-          <h1 className="mt-3 text-3xl font-semibold leading-tight sm:text-4xl">{thanks.title}</h1>
+          <h1 className="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">{thanks.title}</h1>
           <p className="mt-4 text-[1.02rem] leading-relaxed text-forest/75">{thanks.intro}</p>
 
           {reference && (

@@ -60,18 +60,18 @@ export default function Header({ locale, dict }: Props) {
     <header
       className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
         scrolled
-          ? "border-line bg-cream/90 backdrop-blur-md"
+          ? "border-line bg-cream/95 backdrop-blur-md"
           : "border-transparent bg-cream"
       }`}
     >
-      <div className="container-page flex h-[4.5rem] items-center justify-between gap-6">
+      <div className="container-page grid h-[4.75rem] grid-cols-[1fr_auto] items-center gap-4 lg:grid-cols-[auto_1fr_auto]">
         <Logo href={`/${locale}`} />
 
         <nav
           aria-label={locale === "nl" ? "Hoofdnavigatie" : "Main navigation"}
-          className="hidden items-center gap-1 lg:flex"
+          className="hidden items-center justify-center gap-1 lg:flex"
         >
-          {links.slice(1).map((link) => (
+          {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -79,7 +79,7 @@ export default function Header({ locale, dict }: Props) {
               className={`rounded-full px-3.5 py-2 text-[0.9rem] font-medium transition ${
                 isActive(link.href, link.exact)
                   ? "bg-sand text-ink"
-                  : "text-forest/75 hover:bg-sand/60 hover:text-ink"
+                  : "text-forest/70 hover:bg-sand/60 hover:text-ink"
               }`}
             >
               {link.label}
@@ -87,7 +87,7 @@ export default function Header({ locale, dict }: Props) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-end gap-2">
           <div className="hidden sm:block">
             <LanguageSwitch
               locale={locale}
@@ -95,7 +95,7 @@ export default function Header({ locale, dict }: Props) {
               switchToLabel={locale === "nl" ? "Switch to English" : "Wissel naar Nederlands"}
             />
           </div>
-          <Link href={`/${locale}/contact`} className="btn-primary hidden md:inline-flex">
+          <Link href={`/${locale}/contact`} className="btn-accent hidden md:inline-flex">
             {dict.nav.cta}
           </Link>
           <button
@@ -114,7 +114,7 @@ export default function Header({ locale, dict }: Props) {
       {open && (
         <div
           id="mobile-menu"
-          className="fixed inset-x-0 top-[4.5rem] bottom-0 z-40 overflow-y-auto border-t border-line bg-cream lg:hidden"
+          className="fixed inset-x-0 top-[4.75rem] bottom-0 z-40 overflow-y-auto border-t border-line bg-cream lg:hidden"
         >
           <nav
             aria-label={locale === "nl" ? "Mobiele navigatie" : "Mobile navigation"}

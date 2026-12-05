@@ -57,7 +57,7 @@ export default function Logo({ href = "/", className = "", markOnly = false, siz
     <span className={`flex items-center gap-2.5 ${className}`}>
       <LogoMark className={markSize} />
       {!markOnly && (
-        <span className="font-display text-[1.35rem] font-semibold leading-none tracking-[-0.02em] text-ink">
+        <span className="font-display text-[1.3rem] font-extrabold leading-none tracking-[-0.035em] text-ink">
           Huurbaken
         </span>
       )}

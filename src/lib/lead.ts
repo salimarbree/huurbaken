@@ -48,6 +48,8 @@ export type LeadData = {
   monthlyRent: number | null;
   askingPrice: number | null;
   message: string | null;
+  propertySlug: string | null;
+  propertyTitle: string | null;
   consent: boolean;
   locale: string;
 };
@@ -85,6 +87,8 @@ export function validateLead(input: Record<string, unknown>): LeadValidation {
   const propertyType = asString(input.propertyType, 30);
   const occupancy = asString(input.occupancy, 30);
   const message = asString(input.message, 2000);
+  const rawProperty = asString(input.propertySlug, 60).toLowerCase();
+  const propertySlug = /^[a-z0-9-]{1,60}$/.test(rawProperty) ? rawProperty : null;
   const consent = input.consent === true || input.consent === "on" || input.consent === "true";
   const units = asOptionalNumber(input.units, 500) ?? 1;
   const monthlyRent = asOptionalNumber(input.monthlyRent, 1_000_000);
@@ -123,6 +127,8 @@ export function validateLead(input: Record<string, unknown>): LeadValidation {
       monthlyRent,
       askingPrice,
       message: message || null,
+      propertySlug,
+      propertyTitle: null,
       consent,
       locale,
     },

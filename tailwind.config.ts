@@ -18,7 +18,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        display: ["var(--font-fraunces)", "Georgia", "serif"],
+        display: ["var(--font-manrope)", "system-ui", "sans-serif"],
       },
       borderRadius: {
         "4xl": "2rem",
@@ -26,6 +26,7 @@ const config: Config = {
       boxShadow: {
         card: "0 1px 2px rgba(11,38,32,0.04), 0 18px 40px -24px rgba(11,38,32,0.35)",
         lift: "0 2px 4px rgba(11,38,32,0.05), 0 28px 60px -30px rgba(11,38,32,0.45)",
+        float: "0 4px 10px rgba(11,38,32,0.06), 0 30px 60px -28px rgba(11,38,32,0.35)",
       },
       maxWidth: {
         content: "1180px",

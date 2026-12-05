@@ -24,7 +24,7 @@ export default async function PrivacyPage({ params }: Params) {
     <section className="container-page py-14 sm:py-20">
       <div className="mx-auto max-w-3xl">
         <p className="eyebrow">{locale === "nl" ? "Juridisch" : "Legal"}</p>
-        <h1 className="mt-3 text-4xl font-semibold leading-tight">{page.title}</h1>
+        <h1 className="mt-3 text-4xl font-extrabold leading-tight">{page.title}</h1>
         <p className="mt-3 text-sm text-forest/50">{page.updated}</p>
         <p className="mt-6 text-[1.02rem] leading-relaxed text-forest/75">{page.intro}</p>
 

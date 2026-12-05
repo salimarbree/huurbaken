@@ -7,6 +7,10 @@ layer, a lead capture API and a small admin dashboard for following up the leads
 The single goal of the site is to get property owners to leave their details so Huurbaken can contact
 them. Every page ends with the same route: **Vraag een bod aan / Request an offer**.
 
+The home page also shows the live property portfolio: visitors can filter by type and city, select a
+property, and carry that choice into the request form, where it is stored with the lead. Properties and
+their photos are managed from the admin dashboard.
+
 > Huurbaken is a fictional company created for a demonstration assignment. Addresses, phone numbers,
 > Chamber of Commerce numbers, testimonials, figures and team members are invented. No rights can be
 > derived from the content.
@@ -28,7 +32,7 @@ clay-coloured door and two clay beacon arcs above the roofline. The arcs make th
 in the name literal: a fixed point that stays visible, the way the tenant stays in the home. The door
 is the only warm element inside the house — the tenant is not an afterthought, they are the point.
 
-The wordmark is set in Fraunces SemiBold, tight tracking, deep ink green.
+The wordmark is set in Manrope ExtraBold, tight tracking, deep ink green.
 
 ### Palette
 
@@ -52,10 +56,18 @@ your tenancy. Clay is the warmth of a home and the only saturated colour on the 
 
 | Family | Weights | Where | Why |
 | --- | --- | --- | --- |
-| **Fraunces** | 400 / 500 / 600 | Headlines, quotes, figures | A warm, slightly wonky serif that keeps a property site from feeling like a bank. Its soft terminals echo the clay accent. |
+| **Manrope** | 400 – 800 | Headlines, figures, logo wordmark | A modern geometric sans with tight, confident letterforms. It reads as proptech rather than notary, and the extra weights carry the large hero headline. |
 | **Inter** | variable | Body, forms, navigation, admin | Neutral, very legible at small sizes, excellent for numbers and form fields. |
 
 Both are self-hosted at build time through `next/font/google` — no third-party font requests at runtime.
+
+### Design direction
+
+The landing page follows the structure of a modern proptech marketplace — full-bleed hero photography, a
+floating quick-start bar overlapping the image, a four-point feature strip, a card grid of recent purchases
+with status badges and price chips, and a two-column story block with a floating figure — but every element is
+rendered in Huurbaken's forest/clay identity and every piece of copy is about buying tenanted property. No
+layout, colour, logo, image or sentence was taken from an existing site.
 
 ---
 
@@ -72,7 +84,10 @@ Both are self-hosted at build time through `next/font/google` — no third-party
 | `/nl/privacy`, `/nl/terms` | Privacy statement and terms |
 | `/admin` | Lead dashboard (login required) |
 | `/admin/login` | Admin login |
-| `/admin/leads/[id]` | Lead detail, status change, delete |
+| `/admin/leads/[id]` | Lead detail, chosen property, status change, delete |
+| `/admin/properties` | Property portfolio with images, statuses, edit and delete |
+| `/admin/properties/new` | Add a property, including picking its photo |
+| `/admin/properties/[id]` | Edit or delete a property |
 | `/admin/leads.csv` | Authenticated CSV export |
 | `/api/leads` | JSON endpoint used by the form |
 | `/sitemap.xml`, `/robots.txt` | Bilingual sitemap and crawler rules (admin and API excluded) |
@@ -122,13 +137,33 @@ npm run start
 - Credentials: **admin / 123456**
 - Session: 8 hours, `httpOnly`, signed with `SESSION_SECRET`; login is rate-limited per IP
 - The dashboard lists every lead, filters by status and free text, changes status inline, shows the full
-  request on a detail page, deletes requests and exports all leads as CSV
+  request and the chosen property on a detail page, deletes requests and exports all leads as CSV
+- `/admin/properties` manages the portfolio shown on the home page: add or edit a property, pick one of the
+  site photos, set its status and featured flag, or delete it. Changes revalidate both language home pages
 
 The SQLite file (`prisma/dev.db`) is ignored by Git; `npm run setup` recreates and seeds it.
 
 ## Data model
 
 ```prisma
+model Property {
+  id           Int      @id @default(autoincrement())
+  slug         String   @unique
+  title        String
+  address      String
+  city         String
+  postalCode   String?
+  propertyType String   @default("house")
+  units        Int      @default(1)
+  price        Int
+  rent         Int?
+  image        String
+  status       String   @default("available") // available | under-offer | sold
+  featured     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
 model Lead {
   id           Int      @id @default(autoincrement())
   name         String
@@ -142,8 +177,10 @@ model Lead {
   occupancy    String   // rented | partly-rented | vacant | ending
   monthlyRent  Int?
   askingPrice  Int?
-  message      String?
-  consent      Boolean  @default(false)
+  message       String?
+  propertySlug  String?
+  propertyTitle String?
+  consent       Boolean  @default(false)
   locale       String   // nl | en
   status       String   // new | contacted | qualified | closed
   createdAt    DateTime @default(now())

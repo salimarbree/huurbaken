@@ -82,6 +82,19 @@ export default async function LeadDetailPage({
       <div className="mt-6 grid gap-5 lg:grid-cols-[1.4fr_0.6fr]">
         <div className="overflow-hidden rounded-2xl border border-line bg-white">
           <dl className="divide-y divide-line">
+            {lead.propertyTitle && (
+              <div className="grid gap-1 px-5 py-3.5 sm:grid-cols-[13rem_1fr] sm:gap-4">
+                <dt className="text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-forest/45 sm:pt-0.5">
+                  Gekozen pand
+                </dt>
+                <dd className="text-sm text-ink">
+                  {lead.propertyTitle}
+                  {lead.propertySlug && (
+                    <p className="text-xs text-forest/45">{lead.propertySlug}</p>
+                  )}
+                </dd>
+              </div>
+            )}
             {rows.map((row) => (
               <div key={row.label} className="grid gap-1 px-5 py-3.5 sm:grid-cols-[13rem_1fr] sm:gap-4">
                 <dt className="text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-forest/45 sm:pt-0.5">

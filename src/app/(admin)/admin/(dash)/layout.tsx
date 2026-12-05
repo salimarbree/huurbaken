@@ -28,6 +28,18 @@ export default async function DashboardLayout({
           </div>
           <div className="flex items-center gap-3">
             <Link
+              href="/admin"
+              className="hidden text-sm font-medium text-forest/70 transition hover:text-clay sm:inline"
+            >
+              Leads
+            </Link>
+            <Link
+              href="/admin/properties"
+              className="hidden text-sm font-medium text-forest/70 transition hover:text-clay sm:inline"
+            >
+              Panden
+            </Link>
+            <Link
               href="/nl"
               className="text-sm font-medium text-forest/70 transition hover:text-clay"
             >

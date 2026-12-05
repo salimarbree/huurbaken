@@ -50,7 +50,21 @@ export async function POST(request: Request) {
   }
 
   try {
-    const lead = await prisma.lead.create({ data: validation.data });
+    const data = { ...validation.data };
+
+    if (data.propertySlug) {
+      const property = await prisma.property.findUnique({
+        where: { slug: data.propertySlug },
+        select: { title: true },
+      });
+      if (property) {
+        data.propertyTitle = property.title;
+      } else {
+        data.propertySlug = null;
+      }
+    }
+
+    const lead = await prisma.lead.create({ data });
     return NextResponse.json(
       { ok: true, reference: leadReference(lead.id) },
       { status: 201 },

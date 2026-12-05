@@ -29,6 +29,52 @@ export default async function HowItWorksPage({ params }: Params) {
     <>
       <PageHero eyebrow={how.hero.eyebrow} title={how.hero.title} intro={how.hero.intro} />
 
+      <section className="container-page py-16 sm:py-20">
+        <div className="max-w-2xl">
+          <p className="eyebrow">{dict.home.problem.eyebrow}</p>
+          <h2 className="mt-3 text-3xl font-extrabold leading-tight tracking-[-0.01em] sm:text-4xl">
+            {dict.home.problem.title}
+          </h2>
+          <p className="mt-3 text-[1rem] leading-relaxed text-forest/70">
+            {dict.home.problem.intro}
+          </p>
+        </div>
+        <div className="mt-9 grid gap-4 md:grid-cols-3">
+          {dict.home.problem.cards.map((card, index) => (
+            <article key={card.title} className="rounded-2xl border border-line bg-white p-6 shadow-card">
+              <span className="font-display text-sm font-extrabold text-clay">0{index + 1}</span>
+              <h3 className="mt-2 text-lg font-bold">{card.title}</h3>
+              <p className="mt-2 text-[0.9rem] leading-relaxed text-forest/65">{card.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-y border-line bg-sand/40 py-16 sm:py-20">
+        <div className="container-page grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <p className="eyebrow">{dict.home.solution.eyebrow}</p>
+            <h2 className="mt-3 text-3xl font-extrabold leading-tight tracking-[-0.01em] sm:text-4xl">
+              {dict.home.solution.title}
+            </h2>
+            <p className="mt-3 text-[1rem] leading-relaxed text-forest/70">
+              {dict.home.solution.intro}
+            </p>
+            <blockquote className="mt-5 border-l-2 border-clay pl-4 text-[0.95rem] italic leading-relaxed text-forest/75">
+              {dict.home.solution.quote}
+            </blockquote>
+          </div>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {dict.home.solution.points.map((point) => (
+              <li key={point.title} className="rounded-2xl border border-line bg-white p-5">
+                <h3 className="text-[0.98rem] font-bold">{point.title}</h3>
+                <p className="mt-1.5 text-[0.86rem] leading-relaxed text-forest/65">{point.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="container-page py-16 sm:py-24">
         <ol className="space-y-4">
           {how.steps.map((step) => (
@@ -103,6 +149,27 @@ export default async function HowItWorksPage({ params }: Params) {
             </Link>
           </div>
         </div>
+      </section>
+
+      <section className="container-page py-16 sm:py-20">
+        <div className="max-w-2xl">
+          <p className="eyebrow">{dict.home.types.eyebrow}</p>
+          <h2 className="mt-3 text-3xl font-extrabold leading-tight tracking-[-0.01em] sm:text-4xl">
+            {dict.home.types.title}
+          </h2>
+          <p className="mt-3 text-[1rem] leading-relaxed text-forest/70">
+            {dict.home.types.intro}
+          </p>
+        </div>
+        <ul className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {dict.home.types.items.map((item) => (
+            <li key={item.title} className="rounded-2xl border border-line bg-white p-5">
+              <h3 className="text-[1rem] font-bold">{item.title}</h3>
+              <p className="mt-1.5 text-[0.88rem] leading-relaxed text-forest/65">{item.body}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-xs text-forest/45">{dict.home.types.note}</p>
       </section>
 
       <section className="container-page py-16 sm:py-24">

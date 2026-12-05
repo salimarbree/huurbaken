@@ -45,7 +45,7 @@ export default async function AboutPage({ params }: Params) {
             />
           </div>
           <div>
-            <h2 className="text-3xl font-semibold leading-tight sm:text-4xl">
+            <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl">
               {about.story.title}
             </h2>
             <div className="mt-5 space-y-4">
@@ -73,7 +73,7 @@ export default async function AboutPage({ params }: Params) {
       </section>
 
       <section className="container-page py-16 sm:py-24">
-        <h2 className="text-3xl font-semibold leading-tight sm:text-4xl">{about.values.title}</h2>
+        <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl">{about.values.title}</h2>
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
           {about.values.items.map((item, index) => (
             <article key={item.title} className="rounded-3xl border border-line bg-white p-6 sm:p-7">
@@ -88,7 +88,7 @@ export default async function AboutPage({ params }: Params) {
       <section className="border-t border-line bg-sand/40 py-16 sm:py-20">
         <div className="container-page">
           <div className="max-w-xl">
-            <h2 className="text-3xl font-semibold leading-tight sm:text-4xl">{about.team.title}</h2>
+            <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl">{about.team.title}</h2>
             <p className="mt-4 text-[1rem] leading-relaxed text-forest/75">{about.team.intro}</p>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-3">

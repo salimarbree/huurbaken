@@ -14,6 +14,12 @@ type Props = {
   id?: string;
   showIntro?: boolean;
   className?: string;
+  initialPropertyType?: string;
+  initialCity?: string;
+  initialUnits?: string;
+  initialPropertySlug?: string;
+  initialPropertyTitle?: string;
+  propertyOptions?: { value: string; label: string }[];
 };
 
 type Values = {
@@ -24,6 +30,7 @@ type Values = {
   city: string;
   postalCode: string;
   propertyType: string;
+  propertySlug: string;
   units: string;
   occupancy: string;
   monthlyRent: string;
@@ -40,6 +47,7 @@ const initialValues: Values = {
   city: "",
   postalCode: "",
   propertyType: "",
+  propertySlug: "",
   units: "1",
   occupancy: "",
   monthlyRent: "",
@@ -59,9 +67,21 @@ export default function LeadForm({
   id = "aanvraag",
   showIntro = false,
   className = "",
+  initialPropertyType = "",
+  initialCity = "",
+  initialUnits = "1",
+  initialPropertySlug = "",
+  initialPropertyTitle = "",
+  propertyOptions = [],
 }: Props) {
   const router = useRouter();
-  const [values, setValues] = useState<Values>(initialValues);
+  const [values, setValues] = useState<Values>({
+    ...initialValues,
+    propertyType: initialPropertyType,
+    propertySlug: initialPropertySlug,
+    city: initialCity,
+    units: initialUnits || "1",
+  });
   const [errors, setErrors] = useState<FieldErrors>({});
   const [website, setWebsite] = useState("");
   const [state, setState] = useState<"idle" | "submitting">("idle");
@@ -155,8 +175,25 @@ export default function LeadForm({
     >
       {showIntro && (
         <div className="mb-6">
-          <h3 className="font-display text-2xl font-semibold text-ink">{t.title}</h3>
+          <h3 className="font-display text-2xl font-extrabold text-ink">{t.title}</h3>
           <p className="mt-2 text-sm text-forest/70">{t.intro}</p>
+        </div>
+      )}
+
+      {initialPropertyTitle && values.propertySlug && (
+        <div className="mb-5 flex flex-col gap-2 rounded-2xl border border-clay/30 bg-clay/5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-forest/45">
+              {t.chosenProperty}
+            </p>
+            <p className="mt-0.5 text-sm font-bold text-ink">{initialPropertyTitle}</p>
+          </div>
+          <Link
+            href={`/${locale}/contact`}
+            className="text-xs font-semibold text-clay underline underline-offset-4"
+          >
+            {t.changeProperty}
+          </Link>
         </div>
       )}
 
@@ -416,6 +453,29 @@ export default function LeadForm({
             {t.help.askingPrice}
           </p>
         </div>
+
+        {propertyOptions.length > 0 && (
+          <div className="sm:col-span-2">
+            <label className="field-label" htmlFor={`${id}-property`}>
+              {t.labels.property}{" "}
+              <span className="font-normal text-forest/45">({t.optional})</span>
+            </label>
+            <select
+              id={`${id}-property`}
+              name="propertySlug"
+              value={values.propertySlug}
+              onChange={(event) => set("propertySlug", event.target.value)}
+              className="field-input"
+            >
+              <option value="">{t.labels.propertyNone}</option>
+              {propertyOptions.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
 
         <div className="sm:col-span-2">
           <label className="field-label" htmlFor={`${id}-message`}>

@@ -25,7 +25,7 @@ export default function CtaBand({ title, intro, primary, secondary }: Props) {
         />
         <div className="relative flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">
-            <h2 className="text-3xl font-semibold leading-tight sm:text-4xl">{title}</h2>
+            <h2 className="text-3xl font-extrabold leading-tight tracking-[-0.01em] sm:text-4xl">{title}</h2>
             <p className="mt-4 text-[0.98rem] leading-relaxed text-cream/75">{intro}</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">

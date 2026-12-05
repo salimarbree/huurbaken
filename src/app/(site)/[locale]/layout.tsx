@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Fraunces, Inter } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -15,14 +15,12 @@ const inter = Inter({
   display: "swap",
 });
 
-const fraunces = Fraunces({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-manrope",
   display: "swap",
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700", "800"],
 });
-
-export const dynamicParams = false;
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -110,7 +108,7 @@ export default async function SiteLayout({
   };
 
   return (
-    <html lang={htmlLang[locale]} className={`${inter.variable} ${fraunces.variable}`}>
+    <html lang={htmlLang[locale]} className={`${inter.variable} ${manrope.variable}`}>
       <body className="min-h-screen">
         <a
           href="#main"

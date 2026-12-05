@@ -71,12 +71,20 @@ export default async function DashboardPage({ searchParams }: Search) {
             Alle eigenaren die via de website een bod hebben aangevraagd.
           </p>
         </div>
-        <a
-          href="/admin/leads.csv"
-          className="rounded-full border border-line bg-white px-4 py-2.5 text-sm font-medium text-forest transition hover:border-forest hover:bg-sand/60"
-        >
-          Exporteer CSV
-        </a>
+        <div className="flex items-center gap-2">
+          <Link
+            href="/admin/properties"
+            className="rounded-full border border-line bg-white px-4 py-2.5 text-sm font-medium text-forest transition hover:border-forest hover:bg-sand/60"
+          >
+            Panden beheren
+          </Link>
+          <a
+            href="/admin/leads.csv"
+            className="rounded-full bg-forest px-4 py-2.5 text-sm font-medium text-cream transition hover:bg-ink"
+          >
+            Exporteer CSV
+          </a>
+        </div>
       </div>
 
       <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">

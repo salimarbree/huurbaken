@@ -8,27 +8,49 @@ datasource db {
 }
 
 model Lead {
+  id            Int      @id @default(autoincrement())
+  name          String
+  email         String
+  phone         String
+  street        String?
+  city          String
+  postalCode    String
+  propertyType  String
+  units         Int      @default(1)
+  occupancy     String
+  monthlyRent   Int?
+  askingPrice   Int?
+  message       String?
+  propertySlug  String?
+  propertyTitle String?
+  consent       Boolean  @default(false)
+  locale        String   @default("nl")
+  status        String   @default("new")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Property {
   id           Int      @id @default(autoincrement())
-  name         String
-  email        String
-  phone        String
-  street       String?
+  slug         String   @unique
+  title        String
+  address      String
   city         String
-  postalCode   String
-  propertyType String
+  postalCode   String?
+  propertyType String   @default("house")
   units        Int      @default(1)
-  occupancy    String
-  monthlyRent  Int?
-  askingPrice  Int?
-  message      String?
-  consent      Boolean  @default(false)
-  locale       String   @default("nl")
-  status       String   @default("new")
+  price        Int
+  rent         Int?
+  image        String
+  status       String   @default("available")
+  featured     Boolean  @default(false)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
   @@index([status])
-  @@index([createdAt])
 }
 
 model AdminUser {

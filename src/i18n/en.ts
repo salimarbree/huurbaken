@@ -64,21 +64,28 @@ export const en: Dictionary = {
   },
   home: {
     hero: {
-      eyebrow: "Direct purchase of tenanted property",
-      title: "Sell your rented home,",
-      titleAccent: "without putting anyone on the street.",
+      eyebrow: "Tenanted property, bought directly",
+      title: "Sell your rented property,",
+      titleAccent: "without losing the tenant.",
       intro:
-        "Huurbaken buys rented homes and buildings directly from the owner. We become the new landlord, handle the notary and pay within four weeks. No estate agent, no viewings.",
+        "Huurbaken buys rented homes and buildings directly from the owner. We become the new landlord, handle the notary and pay within four weeks.",
       bullets: [
         "We take over with the tenant in place",
         "A reply within one working day",
-        "No costs for you as the seller",
+        "No costs for you",
       ],
-      imageAlt:
-        "Row of brick townhouses along a canal in Utrecht in warm evening light",
-      badgeLabel: "Price indication",
-      badgeValue: "within 1 working day",
-      badgeNote: "Free and without obligation",
+      imageAlt: "Row of canal houses in Utrecht in warm evening light",
+      quick: {
+        title: "What is your property worth?",
+        typeLabel: "Property type",
+        typePlaceholder: "Choose a type",
+        cityLabel: "City",
+        cityPlaceholder: "e.g. Utrecht",
+        unitsLabel: "Units",
+        unitsPlaceholder: "1",
+        submit: "Request an offer",
+        note: "Free and without obligation",
+      },
     },
     trust: [
       { value: "120+", label: "properties bought" },
@@ -86,6 +93,65 @@ export const en: Dictionary = {
       { value: "€ 0", label: "costs for the seller" },
       { value: "1 day", label: "reply to your request" },
     ],
+    features: [
+      {
+        title: "Buy with the tenant in place",
+        body: "We become the landlord and the tenant simply stays.",
+      },
+      {
+        title: "A reply within 1 working day",
+        body: "You speak directly to the buyer handling your file.",
+      },
+      {
+        title: "The notary is handled",
+        body: "Purchase deed, transfer and notice to the tenant.",
+      },
+      {
+        title: "No costs for you",
+        body: "No commission and no valuation fees.",
+      },
+    ],
+    properties: {
+      eyebrow: "Available properties",
+      title: "Properties available right now.",
+      intro:
+        "A selection from our current portfolio. Choose a property and we will include it in your request.",
+      filterType: "Type",
+      filterCity: "City",
+      all: "All",
+      allCities: "All cities",
+      results: "properties",
+      empty: "No properties match these filters.",
+      chosen: "Chosen property",
+      choose: "Choose this property",
+      selected: "Chosen",
+      continue: "Continue with this property",
+      clear: "Clear",
+      note: "Availability can change daily; please ask us to confirm.",
+      rentSuffix: "/m",
+      units: "units",
+      status: {
+        available: "Available",
+        "under-offer": "Under offer",
+        sold: "Sold",
+      },
+    },
+    why: {
+      eyebrow: "Why Huurbaken",
+      title: "Selling a tenanted property,",
+      titleAccent: "made simpler.",
+      intro:
+        "We buy the property ourselves, take over the tenancy agreement and handle the notary. You sign once and never have to end anyone's tenancy.",
+      bullets: [
+        "We are the buyer, not a broker",
+        "The tenant keeps the home, the rent and their rights",
+        "Transfer on average within four to six weeks",
+      ],
+      statValue: "120+",
+      statLabel: "properties bought since 2017",
+      cta: "Read our story",
+      imageAlt: "Bright rented apartment with wooden floors and white interior",
+    },
     problem: {
       eyebrow: "Why it stalls",
       title: "A tenanted home does not sell like an empty one.",
@@ -264,6 +330,8 @@ export const en: Dictionary = {
       occupancy: "Current situation",
       monthlyRent: "Rental income per month (€)",
       askingPrice: "Price you have in mind (€)",
+      property: "Property",
+      propertyNone: "No specific property",
       message: "Anything else",
       consent:
         "I give Huurbaken permission to contact me about this request.",
@@ -273,6 +341,8 @@ export const en: Dictionary = {
     optional: "optional",
     privacyNote: "We only use your details to get in touch about this request.",
     privacyLink: "Privacy statement",
+    chosenProperty: "Chosen property",
+    changeProperty: "Change",
     help: {
       monthlyRent: "Gross rent per month, for all units together.",
       askingPrice: "Leave empty if you have no price in mind yet.",

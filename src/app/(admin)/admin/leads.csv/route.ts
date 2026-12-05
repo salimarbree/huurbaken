@@ -35,6 +35,8 @@ export async function GET() {
     "monthly_rent",
     "asking_price",
     "status",
+    "property_slug",
+    "property_title",
     "locale",
     "message",
   ];
@@ -55,6 +57,8 @@ export async function GET() {
       lead.monthlyRent,
       lead.askingPrice,
       lead.status,
+      lead.propertySlug,
+      lead.propertyTitle,
       lead.locale,
       lead.message,
     ]
