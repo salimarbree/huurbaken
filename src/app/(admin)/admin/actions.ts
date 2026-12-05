@@ -5,8 +5,8 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { createSession, destroySession, getSession, verifyCredentials } from "@/lib/auth";
-import { prisma } from "@/lib/db";
 import { LEAD_STATUSES, type LeadStatus } from "@/lib/lead";
+import { deleteLeadById, setLeadStatus } from "@/server/modules/leads/leads.service";
 
 export type LoginState = { error: "invalid" | "locked" | null };
 
@@ -65,7 +65,7 @@ export async function updateStatusAction(formData: FormData): Promise<void> {
   if (!Number.isInteger(id) || id <= 0) return;
   if (!LEAD_STATUSES.includes(status as LeadStatus)) return;
 
-  await prisma.lead.update({ where: { id }, data: { status } });
+  await setLeadStatus(id, status as LeadStatus);
   revalidatePath("/admin");
   revalidatePath(`/admin/leads/${id}`);
 }
@@ -77,7 +77,7 @@ export async function deleteLeadAction(formData: FormData): Promise<void> {
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id) || id <= 0) return;
 
-  await prisma.lead.delete({ where: { id } });
+  await deleteLeadById(id);
   revalidatePath("/admin");
   redirect("/admin");
 }

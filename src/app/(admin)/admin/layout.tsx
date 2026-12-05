@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
 
+import { getAdminLocale } from "./admin-locale";
+
 import "../../globals.css";
 
 const inter = Inter({
@@ -17,14 +19,16 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Lead dashboard — Huurbaken",
-  description: "Internal lead dashboard for Huurbaken.",
+  title: "Huurbaken · Beheer",
+  description: "Internal lead and property dashboard for Huurbaken.",
   robots: { index: false, follow: false },
 };
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  const locale = await getAdminLocale();
+
   return (
-    <html lang="nl" className={`${inter.variable} ${manrope.variable}`}>
+    <html lang={locale} className={`${inter.variable} ${manrope.variable}`}>
       <body className="min-h-screen bg-cream">{children}</body>
     </html>
   );

@@ -5,6 +5,7 @@ type LogoProps = {
   className?: string;
   markOnly?: boolean;
   size?: "sm" | "md";
+  tone?: "dark" | "light";
 };
 
 export function LogoMark({ className = "" }: { className?: string }) {
@@ -50,14 +51,24 @@ export function LogoMark({ className = "" }: { className?: string }) {
   );
 }
 
-export default function Logo({ href = "/", className = "", markOnly = false, size = "md" }: LogoProps) {
+export default function Logo({
+  href = "/",
+  className = "",
+  markOnly = false,
+  size = "md",
+  tone = "dark",
+}: LogoProps) {
   const markSize = size === "sm" ? "h-9 w-9" : "h-10 w-10";
 
   const content = (
     <span className={`flex items-center gap-2.5 ${className}`}>
       <LogoMark className={markSize} />
       {!markOnly && (
-        <span className="font-display text-[1.3rem] font-extrabold leading-none tracking-[-0.035em] text-ink">
+        <span
+          className={`font-display text-[1.3rem] font-extrabold leading-none tracking-[-0.035em] ${
+            tone === "light" ? "text-cream" : "text-ink"
+          }`}
+        >
           Huurbaken
         </span>
       )}

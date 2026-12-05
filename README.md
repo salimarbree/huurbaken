@@ -248,3 +248,79 @@ read-only serverless targets.
 Written for a fictional brief; no third-party site, name, logo or copy was reused. The architecture
 photography in `public/images` was generated for this project. Libraries are used under their respective
 open-source licences.
+
+## API (modular backend)
+
+The backend lives in `src/server` and is split per module. Each module has the same four files:
+
+```
+src/server/http.ts                     JSON envelopes, pagination + body helpers
+src/server/rate-limit.ts               in-memory fixed-window limiter
+src/server/modules/<module>/<module>.schema.ts      parsing + validation
+src/server/modules/<module>/<module>.service.ts     Prisma queries (pagination)
+src/server/modules/<module>/<module>.controller.ts  HTTP handlers
+src/server/modules/<module>/<module>.routes.ts      route map
+```
+
+Modules: `leads`, `properties`, `auth`. The App Router files under `src/app/api/v1/**` only re-export the route map, so every endpoint can be consumed by any client.
+
+### Pagination
+
+List endpoints accept `?page=` and `?perPage=` (default 10, max 50) and answer:
+
+```json
+{
+  "ok": true,
+  "data": [],
+  "pagination": { "page": 1, "perPage": 10, "total": 0, "totalPages": 1, "hasNext": false, "hasPrev": false }
+}
+```
+
+### Endpoints
+
+| Method | Route | Auth | Notes |
+| --- | --- | --- | --- |
+| POST | `/api/v1/auth/login` | public | JSON `{ username, password }`, sets `hb_admin` cookie, rate limited |
+| GET | `/api/v1/auth/session` | admin | current session |
+| DELETE | `/api/v1/auth/session` | admin | logout |
+| POST | `/api/v1/leads` | public | lead form (honeypot + per-IP limit), returns `{ ok, data: { reference } }` |
+| GET | `/api/v1/leads?page=&perPage=&status=&q=` | admin | paginated leads |
+| GET/PATCH/DELETE | `/api/v1/leads/:id` | admin | lead detail, `{ status }` update, delete |
+| GET | `/api/v1/properties?page=&perPage=&type=&city=&status=` | public | paginated portfolio (sold hidden unless signed in) |
+| POST | `/api/v1/properties` | admin | create property |
+| GET/PATCH/DELETE | `/api/v1/properties/:id` | admin | detail, partial update, delete |
+
+`POST /api/leads` stays as a compatibility alias of `POST /api/v1/leads`.
+
+## Deploy (single app + single container)
+
+Frontend and backend ship together: one Next.js process serves the pages and `/api/**`.
+
+```bash
+# local production check
+npm ci
+npm run setup     # prisma generate + db push + seed
+npm run build
+npm run start     # http://localhost:3000
+```
+
+Docker (the image runs `prisma db push` and the seed once, then `next start`):
+
+```bash
+docker build -t huurbaken .
+docker run -p 3000:3000 -e DATABASE_URL="file:./dev.db" \
+  -e SESSION_SECRET="change-me" -e ADMIN_USERNAME=admin -e ADMIN_PASSWORD=123456 \
+  -e NEXT_PUBLIC_SITE_URL="https://your-domain.example" huurbaken
+```
+
+Mount a volume on `/app/prisma` to keep the SQLite database between deploys. Any Node 22 host (Render, Railway, Fly.io, a VPS) can run the same commands without Docker; only `NEXT_PUBLIC_SITE_URL` (canonical URLs) and a strong `SESSION_SECRET` need changing.
+
+## Admin panel
+
+`/admin` is protected by `hb_admin` (HMAC signed cookie, 8h, bcrypt password, rate limited login). The panel has:
+
+- a sidebar shell (desktop sidebar + mobile drawer) with Leads, Properties, Website and logout;
+- an NL/EN switch in the sidebar and on the login screen (`hb_admin_lang` cookie, dictionary in `src/i18n/admin.ts`);
+- paginated lead table with search, status filter, language column and CSV export;
+- paginated property portfolio with images, status chips, create/edit forms and delete;
+- a side-by-side property picker that stores the chosen property on the lead.
